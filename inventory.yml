@@ -8,3 +8,21 @@ firewalls:
     checks:
       - "ping -c1 -W2 10.10.10.20"
       - "ping -c1 -W2 172.16.0.50"
+  fw2:
+    host: 192.168.56.11
+    port: 22
+    user: automation
+    key: ~/.ssh/fwlab
+    chain: AUTOFW
+    checks:
+      - "ping -c1 -W2 10.10.20.20"
+      - "ping -c1 -W2 172.16.0.50"
+  fw3:
+    host: 192.168.56.12
+    port: 22
+    user: automation
+    key: ~/.ssh/fwlab
+    chain: AUTOFW
+    checks:
+      - "ping -c1 -W2 10.10.30.20"
+      - "ping -c1 -W2 172.16.0.50"
