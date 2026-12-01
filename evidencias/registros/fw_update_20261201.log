@@ -1,0 +1,274 @@
+2026-12-01 02:08:14,138 INFO    === Inicio (usuario: debian, dry-run: True) ===
+2026-12-01 02:08:14,146 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 02:08:17,226 ERROR   [fw1] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.10
+2026-12-01 02:08:17,239 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 02:08:20,327 ERROR   [fw2] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.11
+2026-12-01 02:08:20,338 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 02:08:23,399 ERROR   [fw3] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.12
+2026-12-01 02:08:23,415 INFO    === Resumen ===
+2026-12-01 02:08:23,420 INFO    fw1        error: [Errno None] Unable to connect to port 22 on 192.168.56.10
+2026-12-01 02:08:23,429 INFO    fw2        error: [Errno None] Unable to connect to port 22 on 192.168.56.11
+2026-12-01 02:08:23,434 INFO    fw3        error: [Errno None] Unable to connect to port 22 on 192.168.56.12
+2026-12-01 02:09:45,890 INFO    === Inicio (usuario: debian, dry-run: True) ===
+2026-12-01 02:09:45,910 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 02:09:49,185 ERROR   [fw1] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.10
+2026-12-01 02:09:49,450 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 02:09:52,579 ERROR   [fw2] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.11
+2026-12-01 02:09:52,625 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 02:09:55,815 ERROR   [fw3] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.12
+2026-12-01 02:09:55,825 INFO    === Resumen ===
+2026-12-01 02:09:55,838 INFO    fw1        error: [Errno None] Unable to connect to port 22 on 192.168.56.10
+2026-12-01 02:09:55,858 INFO    fw2        error: [Errno None] Unable to connect to port 22 on 192.168.56.11
+2026-12-01 02:09:55,880 INFO    fw3        error: [Errno None] Unable to connect to port 22 on 192.168.56.12
+2026-12-01 02:10:33,839 INFO    === Inicio (usuario: debian, dry-run: True) ===
+2026-12-01 02:10:33,847 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 02:10:34,419 ERROR   [fw1] fallo: No se pudo leer AUTOFW: iptables v1.8.9 (nf_tables): chain `AUTOFW' in table `filter' is incompatible, use 'nft' tool.
+2026-12-01 02:10:34,426 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 02:10:35,002 ERROR   [fw2] fallo: No se pudo leer AUTOFW: iptables v1.8.9 (nf_tables): chain `AUTOFW' in table `filter' is incompatible, use 'nft' tool.
+2026-12-01 02:10:35,015 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 02:10:35,501 ERROR   [fw3] fallo: No se pudo leer AUTOFW: iptables v1.8.9 (nf_tables): chain `AUTOFW' in table `filter' is incompatible, use 'nft' tool.
+2026-12-01 02:10:35,511 INFO    === Resumen ===
+2026-12-01 02:10:35,514 INFO    fw1        error: No se pudo leer AUTOFW: iptables v1.8.9 (nf_tables): chain `AUTOFW' in table `filter' is incompatible, use 'nft' tool.
+2026-12-01 02:10:35,522 INFO    fw2        error: No se pudo leer AUTOFW: iptables v1.8.9 (nf_tables): chain `AUTOFW' in table `filter' is incompatible, use 'nft' tool.
+2026-12-01 02:10:35,532 INFO    fw3        error: No se pudo leer AUTOFW: iptables v1.8.9 (nf_tables): chain `AUTOFW' in table `filter' is incompatible, use 'nft' tool.
+2026-12-01 03:35:42,127 INFO    === Inicio (usuario: debian, dry-run: True) ===
+2026-12-01 03:35:42,138 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 03:35:42,839 WARNING [fw1] la cadena AUTOFW no existe: se creará
+2026-12-01 03:35:42,844 WARNING [fw1] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:35:42,848 INFO    [fw1]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:35:42,854 INFO    [fw1]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:35:42,859 INFO    [fw1]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:35:42,864 INFO    [fw1] DRY-RUN: no se aplicó ningún cambio
+2026-12-01 03:35:42,868 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 03:35:43,676 WARNING [fw2] la cadena AUTOFW no existe: se creará
+2026-12-01 03:35:43,679 WARNING [fw2] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:35:43,683 INFO    [fw2]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:35:43,688 INFO    [fw2]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:35:43,694 INFO    [fw2]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:35:43,698 INFO    [fw2] DRY-RUN: no se aplicó ningún cambio
+2026-12-01 03:35:43,702 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 03:35:44,353 WARNING [fw3] la cadena AUTOFW no existe: se creará
+2026-12-01 03:35:44,357 WARNING [fw3] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:35:44,361 INFO    [fw3]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:35:44,367 INFO    [fw3]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:35:44,372 INFO    [fw3]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:35:44,377 INFO    [fw3] DRY-RUN: no se aplicó ningún cambio
+2026-12-01 03:35:44,380 INFO    === Resumen ===
+2026-12-01 03:35:44,382 INFO    fw1        dry-run
+2026-12-01 03:35:44,384 INFO    fw2        dry-run
+2026-12-01 03:35:44,386 INFO    fw3        dry-run
+2026-12-01 03:44:36,826 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 03:44:36,833 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 03:44:37,416 WARNING [fw1] la cadena AUTOFW no existe: se creará
+2026-12-01 03:44:37,421 WARNING [fw1] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:44:37,427 INFO    [fw1]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:44:37,435 INFO    [fw1]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:44:37,442 INFO    [fw1]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:44:41,617 ERROR   [fw1] fallo: no se pudo respaldar: 
+2026-12-01 03:44:41,620 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 03:44:42,111 WARNING [fw2] la cadena AUTOFW no existe: se creará
+2026-12-01 03:44:42,117 WARNING [fw2] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:44:42,123 INFO    [fw2]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:44:42,129 INFO    [fw2]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:44:42,136 INFO    [fw2]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:44:46,314 ERROR   [fw2] fallo: no se pudo respaldar: 
+2026-12-01 03:44:46,320 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 03:44:46,870 WARNING [fw3] la cadena AUTOFW no existe: se creará
+2026-12-01 03:44:46,875 WARNING [fw3] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:44:46,880 INFO    [fw3]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:44:46,890 INFO    [fw3]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:44:46,897 INFO    [fw3]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:44:51,094 ERROR   [fw3] fallo: no se pudo respaldar: 
+2026-12-01 03:44:51,099 INFO    === Resumen ===
+2026-12-01 03:44:51,102 INFO    fw1        error: no se pudo respaldar: 
+2026-12-01 03:44:51,106 INFO    fw2        error: no se pudo respaldar: 
+2026-12-01 03:44:51,109 INFO    fw3        error: no se pudo respaldar: 
+2026-12-01 03:46:11,284 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 03:46:11,293 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 03:46:11,742 WARNING [fw1] la cadena AUTOFW no existe: se creará
+2026-12-01 03:46:11,748 WARNING [fw1] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:46:11,755 INFO    [fw1]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:46:11,760 INFO    [fw1]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:46:11,767 INFO    [fw1]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:46:11,933 ERROR   [fw1] fallo: no se pudo respaldar: 
+2026-12-01 03:46:11,938 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 03:46:12,398 WARNING [fw2] la cadena AUTOFW no existe: se creará
+2026-12-01 03:46:12,404 WARNING [fw2] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:46:12,411 INFO    [fw2]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:46:12,417 INFO    [fw2]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:46:12,422 INFO    [fw2]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:46:14,578 ERROR   [fw2] fallo: no se pudo respaldar: 
+2026-12-01 03:46:14,582 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 03:46:15,043 WARNING [fw3] la cadena AUTOFW no existe: se creará
+2026-12-01 03:46:15,049 WARNING [fw3] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:46:15,054 INFO    [fw3]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:46:15,060 INFO    [fw3]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:46:15,067 INFO    [fw3]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:46:17,225 ERROR   [fw3] fallo: no se pudo respaldar: 
+2026-12-01 03:46:17,230 INFO    === Resumen ===
+2026-12-01 03:46:17,236 INFO    fw1        error: no se pudo respaldar: 
+2026-12-01 03:46:17,241 INFO    fw2        error: no se pudo respaldar: 
+2026-12-01 03:46:17,246 INFO    fw3        error: no se pudo respaldar: 
+2026-12-01 03:46:29,701 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 03:46:29,708 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 03:46:30,568 WARNING [fw1] la cadena AUTOFW no existe: se creará
+2026-12-01 03:46:30,573 WARNING [fw1] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:46:30,577 INFO    [fw1]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:46:30,581 INFO    [fw1]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:46:30,585 INFO    [fw1]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:46:30,756 ERROR   [fw1] fallo: no se pudo respaldar: 
+2026-12-01 03:46:30,761 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 03:46:31,138 WARNING [fw2] la cadena AUTOFW no existe: se creará
+2026-12-01 03:46:31,143 WARNING [fw2] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:46:31,150 INFO    [fw2]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:46:31,156 INFO    [fw2]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:46:31,209 INFO    [fw2]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:46:33,361 ERROR   [fw2] fallo: no se pudo respaldar: 
+2026-12-01 03:46:33,368 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 03:46:33,782 WARNING [fw3] la cadena AUTOFW no existe: se creará
+2026-12-01 03:46:33,785 WARNING [fw3] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:46:33,789 INFO    [fw3]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:46:33,794 INFO    [fw3]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:46:33,800 INFO    [fw3]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:46:35,970 ERROR   [fw3] fallo: no se pudo respaldar: 
+2026-12-01 03:46:35,974 INFO    === Resumen ===
+2026-12-01 03:46:35,976 INFO    fw1        error: no se pudo respaldar: 
+2026-12-01 03:46:35,979 INFO    fw2        error: no se pudo respaldar: 
+2026-12-01 03:46:35,982 INFO    fw3        error: no se pudo respaldar: 
+2026-12-01 03:47:22,268 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 03:47:22,278 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 03:47:22,702 WARNING [fw1] la cadena AUTOFW no existe: se creará
+2026-12-01 03:47:22,707 WARNING [fw1] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:47:22,714 INFO    [fw1]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:47:22,720 INFO    [fw1]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:47:22,727 INFO    [fw1]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:47:22,888 ERROR   [fw1] fallo: no se pudo respaldar: 
+2026-12-01 03:47:22,893 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 03:47:23,332 WARNING [fw2] la cadena AUTOFW no existe: se creará
+2026-12-01 03:47:23,338 WARNING [fw2] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:47:23,344 INFO    [fw2]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:47:23,350 INFO    [fw2]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:47:23,357 INFO    [fw2]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:47:25,510 ERROR   [fw2] fallo: no se pudo respaldar: 
+2026-12-01 03:47:25,522 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 03:47:25,993 WARNING [fw3] la cadena AUTOFW no existe: se creará
+2026-12-01 03:47:25,998 WARNING [fw3] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:47:26,004 INFO    [fw3]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:47:26,009 INFO    [fw3]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:47:26,015 INFO    [fw3]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:47:28,183 ERROR   [fw3] fallo: no se pudo respaldar: 
+2026-12-01 03:47:28,189 INFO    === Resumen ===
+2026-12-01 03:47:28,191 INFO    fw1        error: no se pudo respaldar: 
+2026-12-01 03:47:28,194 INFO    fw2        error: no se pudo respaldar: 
+2026-12-01 03:47:28,196 INFO    fw3        error: no se pudo respaldar: 
+2026-12-01 03:53:24,707 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 03:53:24,715 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 03:53:25,523 WARNING [fw1] la cadena AUTOFW no existe: se creará
+2026-12-01 03:53:25,527 WARNING [fw1] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:53:25,531 INFO    [fw1]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:53:25,537 INFO    [fw1]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:53:25,545 INFO    [fw1]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:53:25,716 INFO    [fw1] respaldo guardado en /home/debian/fwproyecto/backups/fw1_20261201_035325.rules
+2026-12-01 03:53:26,180 INFO    [fw1] reglas aplicadas
+2026-12-01 03:53:27,642 INFO    [fw1] verificación correcta
+2026-12-01 03:53:27,648 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 03:53:28,601 WARNING [fw2] la cadena AUTOFW no existe: se creará
+2026-12-01 03:53:28,605 WARNING [fw2] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:53:28,612 INFO    [fw2]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:53:28,620 INFO    [fw2]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:53:28,631 INFO    [fw2]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:53:30,936 INFO    [fw2] respaldo guardado en /home/debian/fwproyecto/backups/fw2_20261201_035330.rules
+2026-12-01 03:53:31,091 INFO    [fw2] reglas aplicadas
+2026-12-01 03:53:31,770 INFO    [fw2] verificación correcta
+2026-12-01 03:53:31,779 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 03:53:32,262 WARNING [fw3] la cadena AUTOFW no existe: se creará
+2026-12-01 03:53:32,268 WARNING [fw3] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 03:53:32,273 INFO    [fw3]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 03:53:32,281 INFO    [fw3]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 03:53:32,291 INFO    [fw3]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 03:53:34,487 INFO    [fw3] respaldo guardado en /home/debian/fwproyecto/backups/fw3_20261201_035334.rules
+2026-12-01 03:53:34,714 INFO    [fw3] reglas aplicadas
+2026-12-01 03:53:34,893 INFO    [fw3] verificación correcta
+2026-12-01 03:53:34,902 INFO    === Resumen ===
+2026-12-01 03:53:34,906 INFO    fw1        aplicado
+2026-12-01 03:53:34,911 INFO    fw2        aplicado
+2026-12-01 03:53:34,960 INFO    fw3        aplicado
+2026-12-01 04:02:29,460 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 04:02:29,473 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 04:02:29,896 INFO    [fw1] sin cambios
+2026-12-01 04:02:29,901 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 04:02:30,303 INFO    [fw2] sin cambios
+2026-12-01 04:02:30,307 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 04:02:30,746 INFO    [fw3] sin cambios
+2026-12-01 04:02:30,749 INFO    === Resumen ===
+2026-12-01 04:02:30,751 INFO    fw1        sin cambios
+2026-12-01 04:02:30,754 INFO    fw2        sin cambios
+2026-12-01 04:02:30,756 INFO    fw3        sin cambios
+2026-12-01 04:13:09,729 INFO    === Inicio (usuario: debian, dry-run: True) ===
+2026-12-01 04:13:09,738 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 04:13:10,102 WARNING [fw1]  ! deriva (regla fuera del archivo, se eliminará): -A AUTOFW -s 172.16.0.99/32 -j ACCEPT
+2026-12-01 04:13:10,112 INFO    [fw1] DRY-RUN: no se aplicó ningún cambio
+2026-12-01 04:13:10,117 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 04:13:10,580 INFO    [fw2] sin cambios
+2026-12-01 04:13:10,585 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 04:13:10,977 INFO    [fw3] sin cambios
+2026-12-01 04:13:10,983 INFO    === Resumen ===
+2026-12-01 04:13:10,987 INFO    fw1        dry-run
+2026-12-01 04:13:10,993 INFO    fw2        sin cambios
+2026-12-01 04:13:10,997 INFO    fw3        sin cambios
+2026-12-01 04:13:42,316 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 04:13:42,327 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 04:13:42,852 WARNING [fw1]  ! deriva (regla fuera del archivo, se eliminará): -A AUTOFW -s 172.16.0.99/32 -j ACCEPT
+2026-12-01 04:13:43,039 INFO    [fw1] respaldo guardado en /home/debian/fwproyecto/backups/fw1_20261201_041343.rules
+2026-12-01 04:13:43,130 INFO    [fw1] reglas aplicadas
+2026-12-01 04:13:43,348 INFO    [fw1] verificación correcta
+2026-12-01 04:13:43,351 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 04:13:43,797 INFO    [fw2] sin cambios
+2026-12-01 04:13:43,800 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 04:13:44,210 INFO    [fw3] sin cambios
+2026-12-01 04:13:44,215 INFO    === Resumen ===
+2026-12-01 04:13:44,219 INFO    fw1        aplicado
+2026-12-01 04:13:44,222 INFO    fw2        sin cambios
+2026-12-01 04:13:44,226 INFO    fw3        sin cambios
+2026-12-01 04:21:00,761 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 04:21:00,767 ERROR   VALIDACIÓN regla 'prueba-whitelist': el origen 172.16.0.1/32 está en la lista blanca (172.16.0.1/32)
+2026-12-01 04:21:00,772 ERROR   Hay 1 error(es) de validación: no se aplicó nada.
+2026-12-01 04:28:04,646 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 04:28:04,656 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 04:28:05,219 INFO    [fw1] sin cambios
+2026-12-01 04:28:05,225 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 04:28:05,711 INFO    [fw2] sin cambios
+2026-12-01 04:28:05,717 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 04:28:15,734 ERROR   [fw3] fallo: timed out
+2026-12-01 04:28:15,744 INFO    === Resumen ===
+2026-12-01 04:28:15,748 INFO    fw1        sin cambios
+2026-12-01 04:28:15,754 INFO    fw2        sin cambios
+2026-12-01 04:28:15,757 INFO    fw3        error: timed out
+2026-12-01 04:29:35,505 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 04:29:35,513 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-01 04:29:35,923 INFO    [fw1] sin cambios
+2026-12-01 04:29:35,928 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-01 04:29:36,350 INFO    [fw2] sin cambios
+2026-12-01 04:29:36,354 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-01 04:29:36,969 WARNING [fw3] la cadena AUTOFW no existe: se creará
+2026-12-01 04:29:36,972 WARNING [fw3] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-01 04:29:36,976 INFO    [fw3]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-01 04:29:36,981 INFO    [fw3]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-01 04:29:36,986 INFO    [fw3]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-01 04:29:37,163 INFO    [fw3] respaldo guardado en /home/debian/fwproyecto/backups/fw3_20261201_042937.rules
+2026-12-01 04:29:37,279 INFO    [fw3] reglas aplicadas
+2026-12-01 04:29:37,494 INFO    [fw3] verificación correcta
+2026-12-01 04:29:37,498 INFO    === Resumen ===
+2026-12-01 04:29:37,500 INFO    fw1        sin cambios
+2026-12-01 04:29:37,502 INFO    fw2        sin cambios
+2026-12-01 04:29:37,504 INFO    fw3        aplicado
+2026-12-01 04:35:06,307 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-01 04:35:06,316 INFO    --- fw1 (192.168.56.10) : 4 regla(s) deseadas ---
+2026-12-01 04:35:06,869 INFO    [fw1]  + alta       prueba-rollback: drop src=172.16.0.99/32 dst=10.10.0.0/16 proto=all
+2026-12-01 04:35:07,280 INFO    [fw1] respaldo guardado en /home/debian/fwproyecto/backups/fw1_20261201_043507.rules
+2026-12-01 04:35:07,374 INFO    [fw1] reglas aplicadas
+2026-12-01 04:35:07,668 ERROR   [fw1] verificación: falló la comprobación: test ! -e /tmp/fallo_sim && touch /tmp/fallo_sim
+2026-12-01 04:35:07,676 WARNING [fw1] ROLLBACK: restaurando fw1_20261201_043507.rules
+2026-12-01 04:35:07,766 INFO    [fw1] rollback completado
+2026-12-01 04:35:07,775 INFO    === Resumen ===
+2026-12-01 04:35:07,778 INFO    fw1        rollback OK
