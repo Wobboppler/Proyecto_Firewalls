@@ -1,0 +1,26 @@
+- id: bloq-atacante-icmp
+  firewall: [fw1]
+  action: drop
+  src: 172.16.0.50
+  dst: 10.10.10.0/24
+  proto: icmp
+  comment: "El atacante no puede hacer ping a la LAN"
+
+- id: bloq-atacante-ssh
+  firewall: [fw1]
+  action: drop
+  src: 172.16.0.50
+  dst: 10.10.10.0/24
+  proto: tcp
+  dport: 22
+  comment: "SSH desde el atacante bloqueado"
+
+- id: bloq-atacante-web
+  firewall: [fw1]
+  action: drop
+  src: 172.16.0.50
+  dst: 10.10.10.0/24
+  proto: tcp
+  dport: 80
+  comment: "HTTP desde el atacante bloqueado"
+  expires: 2026-12-31
