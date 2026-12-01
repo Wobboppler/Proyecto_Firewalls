@@ -256,11 +256,13 @@ class Firewall:
 # Estado y diferencias
 def read_chain(fw: Firewall):
     """Devuelve (existe, gestionadas[(id, hash)], no_gestionadas[str])."""
-    rc, out, err = fw.sudo(f"iptables -S {fw.chain}")
+    # Se lista toda la tabla filter: así no se depende del mensaje de error de iptables
+    # cuando la cadena todavía no existe.
+    rc, out, err = fw.sudo("iptables -S")
     if rc != 0:
-        if "No chain" in err or "does not exist" in err:
-            return False, [], []
         raise RuntimeError(f"No se pudo leer {fw.chain}: {err.strip() or out.strip()}")
+    if f"-N {fw.chain}" not in out.splitlines():
+        return False, [], []
     managed, unmanaged = [], []
     for line in out.splitlines():
         if not line.startswith(f"-A {fw.chain} "):
