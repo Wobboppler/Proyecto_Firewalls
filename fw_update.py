@@ -23,6 +23,7 @@ TAG_RE = re.compile(r'--comment "?fwauto:([A-Za-z0-9_-]+):([0-9a-f]{8})"?')
 ACTIONS = {"drop": "DROP", "accept": "ACCEPT", "reject": "REJECT"}
 PROTOS = {"tcp", "udp", "icmp", "all"}
 ANY = ipaddress.ip_network("0.0.0.0/0")
+EMPTY_FILTER = "*filter\n:INPUT ACCEPT [0:0]\n:FORWARD ACCEPT [0:0]\n:OUTPUT ACCEPT [0:0]\nCOMMIT\n"
 
 
 @dataclass(frozen=True)
@@ -351,8 +352,12 @@ def deploy(fw: Firewall, rules, dry_run: bool, persist: bool) -> str:
 
         # Respaldo
         rc, backup_text, err = fw.sudo("iptables-save")
-        if rc != 0 or not backup_text.strip():
-            raise RuntimeError(f"no se pudo respaldar: {err.strip()}")
+        if rc != 0:
+            raise RuntimeError(f"no se pudo respaldar (código {rc}): {err.strip()}")
+        if not backup_text.strip():
+            # Con iptables-nft, un equipo sin reglas puede no devolver nada. Se respalda
+            # la tabla filter vacía para que el rollback elimine lo que se agregue.
+            backup_text = EMPTY_FILTER
         backup_dir = BASE / "backups"
         backup_dir.mkdir(exist_ok=True)
         backup_path = backup_dir / f"{fw.name}_{dt.datetime.now():%Y%m%d_%H%M%S}.rules"
