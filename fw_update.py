@@ -7,7 +7,11 @@ import hashlib
 import ipaddress
 import logging
 import re
+import os
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -23,6 +27,7 @@ TAG_RE = re.compile(r'--comment "?fwauto:([A-Za-z0-9_-]+):([0-9a-f]{8})"?')
 ACTIONS = {"drop": "DROP", "accept": "ACCEPT", "reject": "REJECT"}
 PROTOS = {"tcp", "udp", "icmp", "all"}
 ANY = ipaddress.ip_network("0.0.0.0/0")
+DETAILS: dict = {}  # resumen del diff por firewall, para las alertas
 EMPTY_FILTER = "*filter\n:INPUT ACCEPT [0:0]\n:FORWARD ACCEPT [0:0]\n:OUTPUT ACCEPT [0:0]\nCOMMIT\n"
 
 
@@ -328,6 +333,8 @@ def deploy(fw: Firewall, rules, dry_run: bool, persist: bool) -> str:
             LOG.warning("[%s] %s no está enganchada a FORWARD: se enganchará", fw.name, fw.chain)
 
         added, removed, changed, reordered = compute_diff(current, rules)
+        DETAILS[fw.name] = (f"{len(added)} alta(s), {len(removed)} baja(s), {len(changed)} modificada(s), "
+                            f"{len(unmanaged)} regla(s) fuera del archivo")
         for r in added:
             LOG.info("[%s]  + alta       %s", fw.name, r.describe())
         for r in changed:
@@ -403,6 +410,74 @@ def deploy(fw: Firewall, rules, dry_run: bool, persist: bool) -> str:
 
 
 # --------------------------------------------------------------------------- #
+# Alertas (Telegram)
+# --------------------------------------------------------------------------- #
+def classify(status: str):
+    """Devuelve (severidad, evento, acción recomendada) o None si no hay que avisar."""
+    if status in ("sin cambios", "dry-run"):
+        return None
+    if status == "aplicado":
+        return ("INFO", "Reglas actualizadas y verificadas",
+                "Sin acción requerida. El respaldo previo quedó en backups/.")
+    if status == "rollback OK":
+        return ("ALTA", "Cambio revertido: falló la verificación",
+                "Se restauró el respaldo. Revise las comprobaciones y las reglas antes de reintentar.")
+    if status == "ROLLBACK FALLIDO":
+        return ("CRITICA", "No se pudo revertir el cambio",
+                "Intervención manual: restaurar el respaldo de backups/ en el equipo.")
+    return ("ALTA", "No se pudo completar la actualización",
+            "Verifique conectividad, SSH y sudo del equipo y vuelva a ejecutar el script.")
+
+
+def build_alert(name: str, status: str, user: str):
+    info = classify(status)
+    if info is None:
+        return None
+    severity, event, action = info
+    lines = [
+        f"[{severity}] {name}: {event}",
+        f"Hora: {dt.datetime.now():%Y-%m-%d %H:%M:%S}",
+        f"Solicitante: {user}",
+        f"Resultado: {status}",
+    ]
+    if name in DETAILS:
+        lines.append(f"Cambios: {DETAILS[name]}")
+    lines.append(f"Acción: {action}")
+    return "\n".join(lines)[:3500]
+
+
+def send_telegram(text: str) -> str:
+    """Envía el mensaje. Sin credenciales, lo guarda como alerta simulada."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        (BASE / "logs").mkdir(exist_ok=True)
+        with open(BASE / "logs" / "alertas_simuladas.log", "a", encoding="utf-8") as fh:
+            fh.write(f"--- {dt.datetime.now():%Y-%m-%d %H:%M:%S} ---\n{text}\n")
+        return "simulada (sin credenciales de Telegram)"
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=10) as resp:
+            return "enviada" if resp.status == 200 else f"falló (HTTP {resp.status})"
+    except urllib.error.HTTPError as exc:
+        return f"falló (HTTP {exc.code})"
+    except Exception as exc:  # noqa: BLE001
+        # Solo el tipo de error: el mensaje podría incluir la URL con el token.
+        return f"falló ({type(exc).__name__})"
+
+
+def notify(results: dict, enabled: bool):
+    if not enabled:
+        return
+    user = getpass.getuser()
+    for name, status in results.items():
+        text = build_alert(name, status, user)
+        if text:
+            LOG.info("[%s] alerta de Telegram: %s", name, send_telegram(text))
+
+
+# --------------------------------------------------------------------------- #
 # CLI
 # --------------------------------------------------------------------------- #
 def setup_logging():
@@ -425,10 +500,17 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="solo mostrar cambios, sin aplicar")
     ap.add_argument("--persist", action="store_true", help="guardar con netfilter-persistent tras aplicar")
     ap.add_argument("--trust-new-hosts", action="store_true", help="aceptar claves SSH nuevas (solo laboratorio)")
+    ap.add_argument("--no-notify", action="store_true", help="no enviar alertas de Telegram")
+    ap.add_argument("--test-notify", action="store_true", help="enviar una alerta de prueba y salir")
     args = ap.parse_args()
 
     setup_logging()
     LOG.info("=== Inicio (usuario: %s, dry-run: %s) ===", getpass.getuser(), args.dry_run)
+    if args.test_notify:
+        LOG.info("alerta de prueba: %s", send_telegram(
+            f"[INFO] Prueba de alertas\nHora: {dt.datetime.now():%Y-%m-%d %H:%M:%S}\n"
+            f"Solicitante: {getpass.getuser()}\nResultado: canal de notificación operativo"))
+        return 0
 
     inventory = (load_yaml(args.inventory) or {}).get("firewalls", {})
     if not inventory:
@@ -448,6 +530,11 @@ def main() -> int:
         for e in errors:
             LOG.error("VALIDACIÓN %s", e)
         LOG.error("Hay %d error(es) de validación: no se aplicó nada.", len(errors))
+        if not args.dry_run and not args.no_notify:
+            LOG.info("alerta de Telegram: %s", send_telegram(
+                f"[MEDIA] Validación fallida\nHora: {dt.datetime.now():%Y-%m-%d %H:%M:%S}\n"
+                f"Solicitante: {getpass.getuser()}\nResultado: {len(errors)} error(es), no se aplicó nada\n"
+                "Acción: Corrija el archivo de reglas y vuelva a ejecutar."))
         return 2
 
     targets = args.only or list(inventory)
@@ -470,6 +557,7 @@ def main() -> int:
     LOG.info("=== Resumen ===")
     for name, status in results.items():
         LOG.info("%-10s %s", name, status)
+    notify(results, enabled=not args.dry_run and not args.no_notify)
     ok = {"sin cambios", "aplicado", "dry-run"}
     return 0 if all(s in ok for s in results.values()) else 1
 
