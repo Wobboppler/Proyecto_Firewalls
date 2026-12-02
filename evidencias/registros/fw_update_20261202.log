@@ -1,0 +1,40 @@
+2026-12-02 06:16:59,421 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-02 06:17:01,013 INFO    alerta de prueba: enviada
+2026-12-02 06:19:17,166 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-02 06:19:17,178 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-02 06:19:17,583 WARNING [fw1] la cadena AUTOFW no existe: se creará
+2026-12-02 06:19:17,588 WARNING [fw1] AUTOFW no está enganchada a FORWARD: se enganchará
+2026-12-02 06:19:17,594 INFO    [fw1]  + alta       bloq-atacante-icmp: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=icmp
+2026-12-02 06:19:17,601 INFO    [fw1]  + alta       bloq-atacante-ssh: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 22
+2026-12-02 06:19:17,608 INFO    [fw1]  + alta       bloq-atacante-web: drop src=172.16.0.50/32 dst=10.10.0.0/16 proto=tcp dport 80
+2026-12-02 06:19:21,782 INFO    [fw1] respaldo guardado en /home/debian/fwproyecto/backups/fw1_20261202_061921.rules
+2026-12-02 06:19:21,926 INFO    [fw1] reglas aplicadas
+2026-12-02 06:19:22,046 INFO    [fw1] verificación correcta
+2026-12-02 06:19:22,050 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-02 06:19:25,124 ERROR   [fw2] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.11
+2026-12-02 06:19:25,131 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-02 06:19:28,196 ERROR   [fw3] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.12
+2026-12-02 06:19:28,203 INFO    === Resumen ===
+2026-12-02 06:19:28,205 INFO    fw1        aplicado
+2026-12-02 06:19:28,207 INFO    fw2        error: [Errno None] Unable to connect to port 22 on 192.168.56.11
+2026-12-02 06:19:28,211 INFO    fw3        error: [Errno None] Unable to connect to port 22 on 192.168.56.12
+2026-12-02 06:19:29,854 INFO    [fw1] alerta de Telegram: enviada
+2026-12-02 06:19:30,941 INFO    [fw2] alerta de Telegram: enviada
+2026-12-02 06:19:32,463 INFO    [fw3] alerta de Telegram: enviada
+2026-12-02 06:20:53,516 INFO    === Inicio (usuario: debian, dry-run: False) ===
+2026-12-02 06:20:53,525 INFO    --- fw1 (192.168.56.10) : 3 regla(s) deseadas ---
+2026-12-02 06:20:53,828 WARNING [fw1]  ! deriva (regla fuera del archivo, se eliminará): -A AUTOFW -s 172.16.0.99/32 -j ACCEPT
+2026-12-02 06:20:58,005 INFO    [fw1] respaldo guardado en /home/debian/fwproyecto/backups/fw1_20261202_062058.rules
+2026-12-02 06:20:58,103 INFO    [fw1] reglas aplicadas
+2026-12-02 06:20:58,244 INFO    [fw1] verificación correcta
+2026-12-02 06:20:58,248 INFO    --- fw2 (192.168.56.11) : 3 regla(s) deseadas ---
+2026-12-02 06:21:01,316 ERROR   [fw2] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.11
+2026-12-02 06:21:01,322 INFO    --- fw3 (192.168.56.12) : 3 regla(s) deseadas ---
+2026-12-02 06:21:04,388 ERROR   [fw3] fallo: [Errno None] Unable to connect to port 22 on 192.168.56.12
+2026-12-02 06:21:04,398 INFO    === Resumen ===
+2026-12-02 06:21:04,401 INFO    fw1        aplicado
+2026-12-02 06:21:04,404 INFO    fw2        error: [Errno None] Unable to connect to port 22 on 192.168.56.11
+2026-12-02 06:21:04,409 INFO    fw3        error: [Errno None] Unable to connect to port 22 on 192.168.56.12
+2026-12-02 06:21:05,625 INFO    [fw1] alerta de Telegram: enviada
+2026-12-02 06:21:07,240 INFO    [fw2] alerta de Telegram: enviada
+2026-12-02 06:21:09,666 INFO    [fw3] alerta de Telegram: enviada
