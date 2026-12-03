@@ -590,6 +590,30 @@ def main() -> int:
         LOG.error("Firewalls desconocidos en --only: %s", unknown)
         return 2
 
+    if args.verify_pyats and not args.dry_run:
+        LOG.info("--- Comprobación previa: servidores y enlaces vivos (desde cada firewall) ---")
+        caidos = []
+        for name in targets:
+            fw = Firewall(name, inventory[name], args.trust_new_hosts)
+            try:
+                fw.connect()
+                caidos += [f"{name}: {c}" for c, ok in run_checks(fw).items() if not ok]
+            except Exception as exc:  # noqa: BLE001
+                caidos.append(f"{name}: sin acceso SSH ({exc})")
+            finally:
+                fw.close()
+        if caidos:
+            for c in caidos:
+                LOG.error("PREVIO falló: %s", c)
+            LOG.error("Hay equipos sin responder: no se aplicó nada, las pruebas pyATS no serían concluyentes.")
+            if not args.no_notify:
+                LOG.info("alerta de Telegram: %s", send_telegram(
+                    f"[MEDIA] Comprobación previa fallida\nHora: {dt.datetime.now():%Y-%m-%d %H:%M:%S}\n"
+                    f"Solicitante: {getpass.getuser()}\nResultado: {len(caidos)} comprobación(es) sin respuesta, no se aplicó nada\n"
+                    "Acción: Verifique que los servidores y firewalls estén encendidos."))
+            return 3
+        LOG.info("comprobación previa correcta")
+
     results = {}
     for name in targets:
         fw_rules = [r for r in rules if name in r.firewalls]
