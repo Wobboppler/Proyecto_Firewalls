@@ -11,6 +11,7 @@ Cada ejecución guarda un JSON con la evidencia en evidencias/pyats/.
 """
 import datetime as dt
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -33,6 +34,12 @@ CASOS = [
     ("control-fw2", "icmp", "172.16.0.2", None, True, True, "Control: ping a la puerta de enlace fw2"),
     ("control-fw3", "icmp", "172.16.0.3", None, True, True, "Control: ping a la puerta de enlace fw3"),
 ]
+
+# Solo para demostrar el rollback automático: con FORZAR_FALLO=1 se añade un caso cuyo
+# resultado esperado es falso a propósito (fw1 responde, pero se "espera" bloqueado).
+if os.environ.get("FORZAR_FALLO") == "1":
+    CASOS.append(("demo-fallo", "icmp", "172.16.0.1", None, True, False,
+                  "DEMO: fallo forzado para probar el rollback"))
 
 
 def comando(tipo: str, destino: str, puerto) -> str:
