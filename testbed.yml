@@ -1,0 +1,18 @@
+# Equipos desde los que pyATS lanza las pruebas de conectividad (red de pruebas, solo laboratorio).
+# La llave SSH se lee del HOME del usuario: no hay credenciales en este archivo.
+testbed:
+  name: lab_firewalls
+
+devices:
+  atacante:
+    os: linux
+    type: linux
+    credentials:
+      default:
+        username: debian
+    connections:
+      cli:
+        protocol: ssh
+        ip: 192.168.56.50
+        port: 22
+        ssh_options: "-i %ENV{HOME}/.ssh/fwlab -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes"
