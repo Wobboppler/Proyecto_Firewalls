@@ -757,8 +757,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="solo mostrar cambios, sin aplicar")
     ap.add_argument("--persist", action="store_true", help="guardar con netfilter-persistent tras aplicar")
     ap.add_argument("--trust-new-hosts", action="store_true", help="aceptar claves SSH nuevas (solo laboratorio)")
-    ap.add_argument("--verify-pyats", action="store_true",
-                    help="tras aplicar, ejecutar pruebas pyATS y revertir todo si fallan")
+    ap.add_argument("--verify-pyats", action="store_true", help="tras aplicar, ejecutar pruebas pyATS y revertir todo si fallan")
     ap.add_argument("--no-notify", action="store_true", help="no enviar alertas de Telegram")
     ap.add_argument("--test-notify", action="store_true", help="enviar una alerta de prueba y salir")
     args = ap.parse_args()
