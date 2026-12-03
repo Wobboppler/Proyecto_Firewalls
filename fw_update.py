@@ -8,6 +8,7 @@ import ipaddress
 import logging
 import re
 import os
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -28,6 +29,7 @@ ACTIONS = {"drop": "DROP", "accept": "ACCEPT", "reject": "REJECT"}
 PROTOS = {"tcp", "udp", "icmp", "all"}
 ANY = ipaddress.ip_network("0.0.0.0/0")
 DETAILS: dict = {}  # resumen del diff por firewall, para las alertas
+BACKUPS: dict = {}  # respaldo previo por firewall, para el rollback global tras pyATS
 EMPTY_FILTER = "*filter\n:INPUT ACCEPT [0:0]\n:FORWARD ACCEPT [0:0]\n:OUTPUT ACCEPT [0:0]\nCOMMIT\n"
 
 
@@ -370,6 +372,7 @@ def deploy(fw: Firewall, rules, dry_run: bool, persist: bool) -> str:
         backup_path = backup_dir / f"{fw.name}_{dt.datetime.now():%Y%m%d_%H%M%S}.rules"
         backup_path.write_text(backup_text, encoding="utf-8")
         LOG.info("[%s] respaldo guardado en %s", fw.name, backup_path)
+        BACKUPS[fw.name] = (backup_text, backup_path)
 
         # Aplicación atómica
         rc, _, err = fw.sudo("iptables-restore --noflush", build_restore(fw.chain, rules, needs_hook))
@@ -407,6 +410,48 @@ def deploy(fw: Firewall, rules, dry_run: bool, persist: bool) -> str:
         return "aplicado"
     finally:
         fw.close()
+
+
+# --------------------------------------------------------------------------- #
+# Verificación con pyATS (post-cambio)
+# --------------------------------------------------------------------------- #
+def run_pyats(fase: str = "despues", timeout: int = 300) -> bool:
+    """Ejecuta pruebas_red.py con el Python del entorno de pyATS. True si todas pasan."""
+    py = os.environ.get("PYATS_PYTHON", str(Path.home() / "pyats-env" / "bin" / "python"))
+    script = BASE / "pruebas_red.py"
+    if not Path(py).exists() or not script.exists():
+        LOG.error("pyATS no disponible (%s / %s): se considera verificación fallida", py, script)
+        return False
+    LOG.info("ejecutando pruebas pyATS (fase %s)...", fase)
+    try:
+        proc = subprocess.run([py, str(script), "--fase", fase], cwd=BASE,
+                              capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        LOG.error("las pruebas pyATS excedieron %d s", timeout)
+        return False
+    for line in proc.stdout.splitlines():
+        if "Evidencia guardada" in line:
+            LOG.info("%s", line.strip())
+    LOG.info("pyATS terminó con código %d", proc.returncode)
+    return proc.returncode == 0
+
+
+def rollback_applied(inventory: dict, results: dict, trust_new: bool) -> None:
+    """Restaura el respaldo de cada firewall que se acaba de modificar."""
+    for name, status in list(results.items()):
+        if status != "aplicado" or name not in BACKUPS:
+            continue
+        text, path = BACKUPS[name]
+        fw = Firewall(name, inventory[name], trust_new)
+        try:
+            fw.connect()
+            results[name] = "rollback OK" if rollback(fw, text, path) else "ROLLBACK FALLIDO"
+        except Exception as exc:  # noqa: BLE001
+            LOG.error("[%s] el rollback tras pyATS falló: %s", name, exc)
+            results[name] = "ROLLBACK FALLIDO"
+        finally:
+            fw.close()
+        DETAILS[name] = "revertido: las pruebas pyATS fallaron tras aplicar"
 
 
 # --------------------------------------------------------------------------- #
@@ -500,6 +545,8 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="solo mostrar cambios, sin aplicar")
     ap.add_argument("--persist", action="store_true", help="guardar con netfilter-persistent tras aplicar")
     ap.add_argument("--trust-new-hosts", action="store_true", help="aceptar claves SSH nuevas (solo laboratorio)")
+    ap.add_argument("--verify-pyats", action="store_true",
+                    help="tras aplicar, ejecutar pruebas pyATS y revertir todo si fallan")
     ap.add_argument("--no-notify", action="store_true", help="no enviar alertas de Telegram")
     ap.add_argument("--test-notify", action="store_true", help="enviar una alerta de prueba y salir")
     args = ap.parse_args()
@@ -553,6 +600,13 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             LOG.error("[%s] fallo: %s", name, exc)
             results[name] = f"error: {exc}"
+
+    if args.verify_pyats and not args.dry_run and any(v == "aplicado" for v in results.values()):
+        if not run_pyats("despues"):
+            LOG.error("pyATS: las pruebas fallaron, se revierten los cambios aplicados")
+            rollback_applied(inventory, results, args.trust_new_hosts)
+        else:
+            LOG.info("pyATS: todas las pruebas pasaron")
 
     LOG.info("=== Resumen ===")
     for name, status in results.items():
