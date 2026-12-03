@@ -1,0 +1,64 @@
+{
+  "fase": "antes",
+  "fecha": "2026-12-03T04:57:32",
+  "pasadas": 8,
+  "total": 8,
+  "casos": [
+    {
+      "caso": "srv1-ping",
+      "descripcion": "Ping del atacante a srv1",
+      "esperado": "alcanzable",
+      "observado": "alcanzable",
+      "resultado": "Passed"
+    },
+    {
+      "caso": "srv2-ping",
+      "descripcion": "Ping del atacante a srv2",
+      "esperado": "alcanzable",
+      "observado": "alcanzable",
+      "resultado": "Passed"
+    },
+    {
+      "caso": "srv3-ping",
+      "descripcion": "Ping del atacante a srv3",
+      "esperado": "alcanzable",
+      "observado": "alcanzable",
+      "resultado": "Passed"
+    },
+    {
+      "caso": "srv1-ssh",
+      "descripcion": "SSH del atacante a srv1",
+      "esperado": "alcanzable",
+      "observado": "alcanzable",
+      "resultado": "Passed"
+    },
+    {
+      "caso": "srv1-http",
+      "descripcion": "HTTP del atacante a srv1",
+      "esperado": "alcanzable",
+      "observado": "alcanzable",
+      "resultado": "Passed"
+    },
+    {
+      "caso": "control-fw1",
+      "descripcion": "Control: ping a la puerta de enlace fw1",
+      "esperado": "alcanzable",
+      "observado": "alcanzable",
+      "resultado": "Passed"
+    },
+    {
+      "caso": "control-fw2",
+      "descripcion": "Control: ping a la puerta de enlace fw2",
+      "esperado": "alcanzable",
+      "observado": "alcanzable",
+      "resultado": "Passed"
+    },
+    {
+      "caso": "control-fw3",
+      "descripcion": "Control: ping a la puerta de enlace fw3",
+      "esperado": "alcanzable",
+      "observado": "alcanzable",
+      "resultado": "Passed"
+    }
+  ]
+}
