@@ -563,8 +563,7 @@ def deploy(fw: Firewall, rules, dry_run: bool, persist: bool) -> str:
             _, now, now_unmanaged = read_chain(fw)
             if now != [(r.id, r.digest) for r in rules] or now_unmanaged:
                 problems.append("el estado final no coincide con el archivo")
-            probe = Firewall(fw.name, {"host": fw.host, "port": fw.port, "user": fw.user,
-                                       "key": fw.key, "chain": fw.chain}, fw.trust_new)
+            probe = Firewall(fw.name, {"host": fw.host, "port": fw.port, "user": fw.user, "key": fw.key, "chain": fw.chain}, fw.trust_new)
             probe.connect()
             probe.close()
             for check, ok_before in baseline.items():
@@ -611,8 +610,7 @@ def run_pyats(fase: str = "despues", timeout: int = 300) -> bool:
         return False
     LOG.info("ejecutando pruebas pyATS (fase %s)...", fase)
     try:
-        proc = subprocess.run([py, str(script), "--fase", fase], cwd=BASE,
-                              capture_output=True, text=True, timeout=timeout)
+        proc = subprocess.run([py, str(script), "--fase", fase], cwd=BASE, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         LOG.error("las pruebas pyATS excedieron %d s", timeout)
         return False
@@ -847,8 +845,7 @@ def main() -> int:
         fw_rules = [r for r in rules if name in r.firewalls]
         LOG.info("--- %s (%s) : %d regla(s) deseadas ---", name, inventory[name]["host"], len(fw_rules))
         try:
-            results[name] = deploy(Firewall(name, inventory[name], args.trust_new_hosts),
-                                   fw_rules, args.dry_run, args.persist)
+            results[name] = deploy(Firewall(name, inventory[name], args.trust_new_hosts), fw_rules, args.dry_run, args.persist)
         except Exception as exc:  # noqa: BLE001
             LOG.error("[%s] fallo: %s", name, exc)
             results[name] = f"error: {exc}"

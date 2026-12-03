@@ -150,17 +150,13 @@ class Conectividad(aetest.Testcase):
                 visto = alcanzable(salida)
                 # Si no se pudo leer el resultado, el caso falla (no se asume éxito).
                 if visto is None:
-                    RESULTADOS.append({"caso": ident, "descripcion": descripcion, "esperado": esperado(caso, FASE),
-                                       "observado": None, "resultado": "Failed"})
+                    RESULTADOS.append({"caso": ident, "descripcion": descripcion, "esperado": esperado(caso, FASE), "observado": None, "resultado": "Failed"})
                     paso.failed(f"no se pudo interpretar la salida: {salida!r}")
                     continue
                 # Aprobado si lo observado coincide con lo esperado. Se guarda en
                 # RESULTADOS en forma legible ("alcanzable"/"bloqueado") para el JSON.
                 ok = visto == esperado(caso, FASE)
-                RESULTADOS.append({"caso": ident, "descripcion": descripcion,
-                                   "esperado": "alcanzable" if esperado(caso, FASE) else "bloqueado",
-                                   "observado": "alcanzable" if visto else "bloqueado",
-                                   "resultado": "Passed" if ok else "Failed"})
+                RESULTADOS.append({"caso": ident, "descripcion": descripcion, "esperado": "alcanzable" if esperado(caso, FASE) else "bloqueado", "observado": "alcanzable" if visto else "bloqueado", "resultado": "Passed" if ok else "Failed"})
                 if not ok:
                     paso.failed(f"esperado {'alcanzable' if esperado(caso, FASE) else 'bloqueado'}, "
                                 f"observado {'alcanzable' if visto else 'bloqueado'}")
@@ -181,9 +177,7 @@ class CommonCleanup(aetest.CommonCleanup):
         archivo = carpeta / f"{FASE}_{marca:%Y%m%d_%H%M%S}.json"
         total = len(RESULTADOS)
         pasadas = sum(1 for r in RESULTADOS if r["resultado"] == "Passed")
-        archivo.write_text(json.dumps({"fase": FASE, "fecha": marca.isoformat(timespec="seconds"),
-                                       "pasadas": pasadas, "total": total, "casos": RESULTADOS},
-                                      indent=2, ensure_ascii=False), encoding="utf-8")
+        archivo.write_text(json.dumps({"fase": FASE, "fecha": marca.isoformat(timespec="seconds"), "pasadas": pasadas, "total": total, "casos": RESULTADOS}, indent=2, ensure_ascii=False), encoding="utf-8")
         self.parent.parameters["evidencia"] = str(archivo)
         print(f"\nEvidencia guardada en {archivo} ({pasadas}/{total} pruebas superadas)")
         try:
