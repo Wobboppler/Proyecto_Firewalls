@@ -278,7 +278,3 @@ Para completar en la entrega, medir el mismo cambio hecho a mano (entrar por SSH
 * `.gitignore` excluye llaves, `\_\_pycache\_\_` y archivos con secretos.
 * La lista blanca evita bloquear la gestión, las puertas de enlace y los servidores.
 
-## 14\. Autor
-
-Manuel Alejandro Genao: PUCMM, Automatización de Redes.
-
