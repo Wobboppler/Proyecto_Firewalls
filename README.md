@@ -1,4 +1,4 @@
-# Automatización de reglas de firewall desde archivo (GNS3 + iptables + pyATS)
+# Automatización de reglas de firewall desde archivo (GNS3 + iptables + pyATS) (README hecho con la ayuda de claude)
 
 Proyecto final de **Automatización de Redes** (PUCMM).
 
